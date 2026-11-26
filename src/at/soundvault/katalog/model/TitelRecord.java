@@ -19,4 +19,11 @@ public record TitelRecord (String isrc, String title, int durationSec) {
             throw new IllegalArgumentException("Dauer darf nicht 0 oder weniger sein.\n");
         }
     }
+
+    // Returns duration of song in format MM:SS (03:45) as String
+    public String getFormatedDuration() {
+        int minutes = this.durationSec / SECONDS_PER_MINUTE;
+        int seconds =  this.durationSec % SECONDS_PER_MINUTE;
+        return String.format("%02d:%02d", minutes, seconds);
+    }
 }
