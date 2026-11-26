@@ -1,4 +1,7 @@
 package at.soundvault.katalog.model;
 
-public class TitelRecord {
+public record TitelRecord {
+    public TitelRecord(String isrc, String titel, int durationSec) {
+
+    }
 }
