@@ -3,9 +3,10 @@ package at.soundvault.katalog.model;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.Arguments;
+
 import java.util.stream.Stream;
 
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class TitelRecordTest {
     static Stream<Arguments> validTitelValuees() {
@@ -38,6 +39,14 @@ public class TitelRecordTest {
         );
     }
 
+    static Stream<Arguments> titelRecordWithExpectedFormatedTime() {
+        return Stream.of(
+                Arguments.of("US-S1Z-24-00001", "Midnight Echo", 213, "03:33"),
+                Arguments.of("DE-A2B-23-00417", "Neon Rain", 187, "03:07"),
+                Arguments.of("GB-K9X-22-03052", "Paper Wings", 245, "04:05")
+        );
+    }
+
     @ParameterizedTest(name = "Der Titel wurde erfolgreich hergestellt")
     @MethodSource("validTitelValuees")
     public void createValidTitel(String isrc, String title, int durationSec) {
@@ -60,5 +69,12 @@ public class TitelRecordTest {
     @MethodSource("titelRecordWithoutValidDurationValue")
     public void titelRecordThrowsIllegalArgumentExceptionInvalidDuration(String isrc, String title, int durationSec) {
         assertThrows(IllegalArgumentException.class, () -> new TitelRecord(isrc, title, durationSec));
+    }
+
+    @ParameterizedTest(name = "Die zurückgegebene formatierte Dauer entspricht der erwarteten")
+    @MethodSource("titelRecordWithExpectedFormatedTime")
+    public void returnedFormattedDurationMatchesExpectedValue(String isrc, String title, int durationSec, String expectedTime) {
+        TitelRecord record = new TitelRecord(isrc, title, durationSec);
+        assertEquals(expectedTime, record.getFormatedDuration());
     }
 }
