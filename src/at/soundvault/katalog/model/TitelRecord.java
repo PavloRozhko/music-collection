@@ -1,6 +1,8 @@
 package at.soundvault.katalog.model;
 
 public record TitelRecord (String isrc, String title, int durationSec) {
+    public static final int SECONDS_PER_MINUTE = 60;
+
     public TitelRecord {
         // Check that isrc is not null and is not an empty string
         if(isrc == null || isrc.isEmpty()){
