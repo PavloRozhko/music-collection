@@ -10,7 +10,7 @@ import java.util.List;
 public class CatalogApp {
     public static void main(String[] args) {
         List<TitelRecord> titleList = new ArrayList<>();
-        List <TitelRecord> filteredList = new ArrayList<>();
+        List <TitelRecord> filteredList;
 
         titleList.add(new TitelRecord("US-S1Z-24-00001", "Midnight Echo", 213));
         titleList.add(new TitelRecord("US-S1Z-24-00002", "Neon Rain", 187));
