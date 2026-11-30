@@ -22,8 +22,13 @@ public record TitelRecord (String isrc, String title, int durationSec) {
 
     // Returns duration of song in format MM:SS (03:45) as String
     public String getFormatedDuration() {
-        int minutes = this.durationSec / SECONDS_PER_MINUTE;
-        int seconds =  this.durationSec % SECONDS_PER_MINUTE;
+        return getFormatedDuration(this.durationSec);
+    }
+
+    // Static Method to formating duration in format MM:SS (03:45) as String
+    public static String getFormatedDuration(int durationSec) {
+        int minutes = durationSec / SECONDS_PER_MINUTE;
+        int seconds =  durationSec % SECONDS_PER_MINUTE;
         return String.format("%02d:%02d", minutes, seconds);
     }
 }
